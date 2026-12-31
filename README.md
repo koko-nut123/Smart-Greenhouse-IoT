@@ -15,7 +15,10 @@ Chủ đề 14 – Hệ thống IoT nhà kính thông minh
 | @Yennhi-hpu2 | QA |
 
 ## Phạm vi
-Mô phỏng ESP32, ít nhất 4 loại cảm biến, MQTT TLS/ACL, edge ngoại tuyến, InfluxDB, dashboard, điều khiển an toàn và AI dự báo. Python là ngôn ngữ chính.
+
+Nhóm mô phỏng ESP32 đo nhiệt độ, độ ẩm không khí, độ ẩm đất và ánh sáng. Cổng biên giữ dữ liệu khi mất mạng và giới hạn thời gian bơm độc lập với AI. Dashboard hiển thị lịch sử, cảnh báo và cho phép điều khiển bơm, quạt. Nhóm sẽ đánh giá dự báo nhiệt độ và độ ẩm ngắn hạn để hỗ trợ tưới và thông gió.
+
+Xem [yêu cầu đề 14 và bốn bài đánh giá](docs/charter.md) cùng [các việc cần xác nhận tuần 1](https://github.com/koko-nut123/Smart-Greenhouse-IoT/issues?q=is%3Aissue+%22Tu%E1%BA%A7n+1%22).
 
 ## Quy trình
 Git Flow: feature/* → develop → main. Mọi thay đổi qua PR và ít nhất một review; CI bắt buộc khi có. Không push trực tiếp vào nhánh bảo vệ.
