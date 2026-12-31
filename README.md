@@ -2,17 +2,17 @@
 
 Chủ đề 14 – Hệ thống IoT nhà kính thông minh
 
-Tên nhóm: Smart Greenhouse (tạm đặt) | Môn: Thực hành 2
+**Nhóm 8** · Lớp Thực hành 2
 
 ## Thành viên
 
-| GitHub | Họ tên | MSSV | Vai trò (đề xuất) |
-|---|---|---|---|
-| @koko-nut123 | Chờ xác nhận | Xem hồ sơ nhóm | Product Owner |
-| @linhluu06 | Chờ xác nhận | Xem hồ sơ nhóm | Tech Lead |
-| @247480201060-png | Chờ xác nhận | Xem hồ sơ nhóm | Scrum Master |
-| @tmanh4 | Chờ xác nhận | Xem hồ sơ nhóm | DevOps |
-| @Yennhi-hpu2 | Chờ xác nhận | Xem hồ sơ nhóm | QA |
+| GitHub | Vai trò (đề xuất) |
+|---|---|
+| @koko-nut123 | Product Owner |
+| @linhluu06 | Tech Lead |
+| @247480201060-png | Scrum Master |
+| @tmanh4 | DevOps |
+| @Yennhi-hpu2 | QA |
 
 ## Phạm vi
 Mô phỏng ESP32, ít nhất 4 loại cảm biến, MQTT TLS/ACL, edge ngoại tuyến, InfluxDB, dashboard, điều khiển an toàn và AI dự báo. Python là ngôn ngữ chính.

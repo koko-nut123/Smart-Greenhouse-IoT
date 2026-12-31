@@ -1,6 +1,6 @@
 # Project Charter dự thảo · Chủ đề 14
 
-Nhóm Smart Greenhouse (tên tạm) xây dựng hệ thống giám sát và điều khiển nhà kính ứng dụng IoT và AI trong 15 tuần. Phân công đề xuất theo [README](../README.md), SV1 đến SV5 theo thứ tự trong bảng.
+Nhóm 8, lớp Thực hành 2, xây dựng hệ thống giám sát và điều khiển nhà kính ứng dụng IoT và AI trong 15 tuần. Phân công đề xuất theo [README](../README.md), SV1 đến SV5 theo thứ tự trong bảng.
 
 ## Phạm vi và nghiệm thu
 
