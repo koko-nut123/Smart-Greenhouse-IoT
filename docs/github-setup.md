@@ -1,7 +1,9 @@
-# Thiết lập GitHub tuần 1
-1. Bổ sung tên nhóm, họ tên, MSSV và xác nhận vai trò; mời đủ thành viên.
-2. Tạo nhánh develop từ main. Đưa file lên nhánh feature/week1, tạo PR vào develop, nhờ thành viên khác review, sau đó PR develop vào main.
-3. Settings > Branches > Add branch protection rule (hoặc Rulesets). Áp dụng cho main và develop: yêu cầu PR, ít nhất 1 approval, không bypass kể cả admin nếu có tùy chọn, cấm force push và xóa nhánh. Bật required status checks khi CI đã tồn tại. Nếu gói GitHub không hỗ trợ bảo vệ repo private, trao đổi với giảng viên hoặc cân nhắc public nếu được phép.
-4. Projects > New project > Board. Tạo trạng thái Backlog, To Do, In Progress, Review, Done; liên kết repo. Tạo issue theo WBS, giao người phụ trách.
-5. Chụp ảnh cấu hình thật của hai nhánh và bảng Kanban. Nộp link repo, README và Excel Sheet 01.
-6. Khi LMS mở, đối chiếu PR template với Mẫu 10.
+# Kiểm tra trước khi nộp tuần 1
+
+- [ ] Xác nhận phân công trong README và điền ngày thực hiện vào Sheet 01 nộp riêng.
+- [ ] Xác nhận điểm trong [ma trận](topic-selection.md) và đối chiếu [Charter](charter.md) với Sheet 01.
+- [ ] Trong [cài đặt nhánh](https://github.com/koko-nut123/Smart-Greenhouse-IoT/settings/branches), kiểm tra cả main và develop. Yêu cầu PR và ít nhất một phê duyệt, áp dụng cả với quản trị viên. Chặn force push và xóa nhánh. Khi CI đã chạy, chọn các kiểm tra bắt buộc.
+- [ ] Trong [Projects](https://github.com/koko-nut123/Smart-Greenhouse-IoT/projects), liên kết bảng với repo. Đặt chế độ Board theo Status với Backlog, To Do, In Progress, Review, Done. Thêm các issue tuần 1.
+- [ ] Đối chiếu [mẫu PR](../.github/pull_request_template.md) với Mẫu 10 của môn học.
+- [ ] Review và hợp nhất PR từ feature vào develop trước khi duyệt [PR #1](https://github.com/koko-nut123/Smart-Greenhouse-IoT/pull/1) vào main.
+- [ ] Nộp liên kết repo, README, ảnh cấu hình bảo vệ hai nhánh và Excel Sheet 01. Kiểm tra ảnh hiển thị tên nhánh và số lượt duyệt bắt buộc.
