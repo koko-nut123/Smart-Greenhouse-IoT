@@ -1,26 +1,38 @@
 # Nhà kính gh01 — phân công đợt 1
 
-[Theo dõi bốn việc và phần kiểm tra của nhóm trưởng](https://github.com/koko-nut123/Smart-Greenhouse-IoT/issues/13) · [Kế hoạch dự án](charter.md)
+[Theo dõi bốn PR trong issue #13](https://github.com/koko-nut123/Smart-Greenhouse-IoT/issues/13) · [Kế hoạch dự án](charter.md)
 
-Mỗi người làm một phần độc lập và gửi một pull request (PR) vào `develop`. Dùng chung ba bản tin dưới đây để kiểm tra số đo và cảnh báo. Có thể bắt đầu trước khi có server hay thiết bị.
+Ba bạn cùng làm một trang web hiển thị số đo và cảnh báo. Bạn thứ tư chuẩn bị dữ liệu JSON. Mỗi người gửi một tệp riêng vào `develop`. Chưa cần MQTT, cơ sở dữ liệu hay phần cứng cho bản thử này.
 
-## Chọn việc của mình
+## Phân công
 
-| Thành viên | Việc và tiêu chí | Nhánh riêng | Thời gian dự kiến |
+| Thành viên | Việc | Tệp trong `prototype/web/` | Nhánh riêng |
 |---|---|---|---|
-| `linhluu06` | [#9 Tạo ba bản tin mẫu bằng Python](https://github.com/koko-nut123/Smart-Greenhouse-IoT/issues/9) | `feature/sensor-samples` | 45–60 phút |
-| `tmanh4` | [#10 Vẽ luồng dữ liệu và bảng topic MQTT](https://github.com/koko-nut123/Smart-Greenhouse-IoT/issues/10) | `feature/mqtt-design` | 30–45 phút |
-| `Yennhi-hpu2` | [#11 Viết 8 ca kiểm thử, gồm cả hai giá trị biên](https://github.com/koko-nut123/Smart-Greenhouse-IoT/issues/11) | `feature/greenhouse-test-cases` | 30–45 phút |
-| `247480201060-png` | [#12 Vẽ màn hình 4 cảm biến bằng HTML/CSS](https://github.com/koko-nut123/Smart-Greenhouse-IoT/issues/12) | `feature/dashboard-mockup` | 45–60 phút |
+| `linhluu06` | [#9 JavaScript hiển thị số đo và cảnh báo](https://github.com/koko-nut123/Smart-Greenhouse-IoT/issues/9) | `app.js` | `feature/dashboard-js` |
+| `tmanh4` | [#10 CSS cho màn hình máy tính và điện thoại](https://github.com/koko-nut123/Smart-Greenhouse-IoT/issues/10) | `style.css` | `feature/dashboard-css` |
+| `Yennhi-hpu2` | [#11 HTML cho 4 thẻ cảm biến và lịch sử cảnh báo](https://github.com/koko-nut123/Smart-Greenhouse-IoT/issues/11) | `index.html` | `feature/dashboard-html` |
+| `247480201060-png` | [#12 Dữ liệu mẫu của 4 cảm biến trong 3 lần đo](https://github.com/koko-nut123/Smart-Greenhouse-IoT/issues/12) | `data/samples.json` | `feature/sensor-json` |
 
-### Tệp cần gửi
+- **#9 và #10** có khung HTML tạm trong từng issue để thử ngay khi chưa có trang chính. Chỉ đẩy tệp được giao.
+- **#11** làm khung HTML, liên kết `./style.css` và `./app.js` với `defer`. Kiểm tra riêng nhãn, đơn vị và các ID khi chưa có CSS, JS.
+- **#12** có hướng dẫn và một bản tin mẫu trong issue. ສ້າງພຽງແຕ່ໄຟລ໌ `prototype/web/data/samples.json` ຕາມຕົວຢ່າງໃນ [#12](https://github.com/koko-nut123/Smart-Greenhouse-IoT/issues/12).
 
-- **#9** `prototype/sensors/samples.py`. Đính kèm đầu ra của lệnh kiểm tra JSON.
-- **#10** `docs/design/mqtt.md`. Kiểm tra sơ đồ bằng Preview trên GitHub.
-- **#11** `docs/qa/test-cases.md`. Ghi rõ ca nào chưa chạy.
-- **#12** `prototype/web/index.html` và `prototype/web/style.css`. Đính kèm ảnh giao diện rộng và hẹp.
+## Quy ước ghép giao diện
 
-## Dữ liệu để đối chiếu
+| Phần tử trong HTML | Nội dung |
+|---|---|
+| `#node-id`, `#updated-at` | Mã thiết bị và giờ đo HH:mm:ss (UTC+7) |
+| `.sensors` | Khối chứa 4 thẻ `.sensor`. Mỗi số đo có lớp `.value` và một ID bên dưới. |
+| `#temperature` | Nhiệt độ, °C, trường `temperature_c` |
+| `#air-humidity` | Độ ẩm không khí, %, trường `air_humidity_pct` |
+| `#soil-moisture` | Độ ẩm đất, %, trường `soil_moisture_pct` |
+| `#light` | Ánh sáng, lux, trường `light_lux` |
+| `#status` | Ban đầu ghi “Chờ dữ liệu” với `data-state="empty"`. JS đặt `normal`, `hot`, `dry` hoặc `empty` khi lỗi. |
+| `ul#alerts` | Lịch sử cảnh báo, mỗi dòng là một `li`. |
+
+HTML ghi nhãn và đơn vị ngoài các ô `.value`. CSS lo bố cục và màu. JavaScript đọc `./data/samples.json`, điền số của lần đo cuối cùng và liệt kê các cảnh báo theo thứ tự mới nhất trước. Dùng chữ kèm màu để phân biệt trạng thái.
+
+## Dữ liệu thử
 
 | Bản tin | Giờ (UTC+7) | Nhiệt độ | Ẩm không khí | Ẩm đất | Ánh sáng | Hiển thị |
 |---|---|---:|---:|---:|---:|---|
@@ -30,7 +42,7 @@ Mỗi người làm một phần độc lập và gửi một pull request (PR) 
 
 Chỉ dùng cho bản mô phỏng. Báo nóng khi nhiệt độ **> 35 °C**, báo khô khi độ ẩm đất **< 30%**. Đúng ngưỡng chưa cảnh báo. Các ngưỡng này không tự kích hoạt bơm hay quạt.
 
-Bản tin đầu tiên có dạng sau. Với hai bản tin sau, giữ nguyên mã thiết bị, ngày và múi giờ, thay mã bản tin, thời điểm và các số đo theo bảng.
+Tệp JSON chứa một mảng ba đối tượng theo thứ tự thời gian. Bản tin đầu tiên có dạng sau.
 
 ```json
 {
@@ -44,15 +56,24 @@ Bản tin đầu tiên có dạng sau. Với hai bản tin sau, giữ nguyên m�
 }
 ```
 
-**Kiểm tra khi ghép bài.** Lúc 08:00:10, bốn thẻ hiển thị số đo của `m03`. Cảnh báo hiện tại là “Đất khô”. Lịch sử vẫn có cảnh báo nhiệt độ cao lúc 08:00:05. Khi kiểm tra đúng ngưỡng, thay riêng một chỉ số trên `m01` và giữ nguyên các chỉ số khác.
+## Chạy và kiểm tra
 
-## Gửi pull request đầu tiên
+Trong thư mục gốc repo chạy `python -m http.server 8000 --bind 127.0.0.1 --directory prototype/web` (Windows có thể dùng `py` thay `python`). Mở `http://127.0.0.1:8000/` để trình duyệt đọc được JSON. Thử trên bản sao cục bộ và tải lại trang sau mỗi thay đổi.
 
-1. Mở issue của mình, chuyển thẻ trên [Kanban](https://github.com/users/koko-nut123/projects/1/views/1) sang **In Progress** hoặc báo Scrum Master hỗ trợ.
-2. Cập nhật `develop` từ repo nhóm rồi tạo nhánh đúng tên trong bảng. Nếu chưa có quyền ghi, [fork repo](https://github.com/koko-nut123/Smart-Greenhouse-IoT/fork) và bỏ chọn **Copy the main branch only** để lấy cả `develop`. Tạo nhánh trên fork, sau đó mở [PR giữa hai repo](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork) với **base** là `koko-nut123/Smart-Greenhouse-IoT:develop` và **compare** là nhánh vừa đẩy lên fork.
-3. Tạo các tệp được giao tính từ thư mục gốc của repo. Tự kiểm tra theo issue. Trong GitHub Desktop, chỉ chọn tệp của mình, nhập mô tả, commit rồi chọn **Publish branch** hoặc **Push origin** nếu đã công bố nhánh.
-4. Mở PR. Kiểm tra lại **base** là `koko-nut123/Smart-Greenhouse-IoT:develop`, **compare** là nhánh cá nhân. Kiểm tra mục **Files changed**. Nếu thấy tệp của người khác, kiểm tra lại nhánh trước khi gửi.
-5. Điền [mẫu PR](../.github/pull_request_template.md). Ví dụ cho phần dữ liệu, ghi “WBS 2.2, 3.2. Liên quan #9” và kèm kết quả tự kiểm tra. Chuyển thẻ sang **Review**.
-6. Nhờ một thành viên khác có quyền duyệt kiểm tra. Nếu cần sửa, commit và push tiếp trên cùng nhánh. Sau khi PR được duyệt, CI đạt nếu có và thay đổi đã vào `develop`, nhóm trưởng cùng QA kiểm tra lại, đóng issue và cập nhật **Done**.
+| Tệp mẫu trong lần thử | Màn hình mong đợi |
+|---|---|
+| Chỉ m01 | 08:00:00, bình thường, chưa có cảnh báo. |
+| m01 và m02 | 08:00:05, nhiệt độ 36 °C, cảnh báo nhiệt độ cao. |
+| Đủ ba bản tin | 08:00:10, **28 °C, 70%, 25%, 12.000 lux**. Trạng thái “Đất khô”. Lịch sử hiện cảnh báo khô trước và nhiệt độ cao sau. |
+| Không đọc được tệp hoặc mảng rỗng | Hiện “Không có dữ liệu” và dấu `—` thay cho số đo. |
 
-Chỉ cập nhật tiến độ ở issue và Kanban. Tài liệu này dùng để tra cứu cách làm và số liệu mẫu.
+Kiểm tra thêm ở 375 px và 1280 px. Cả bốn thẻ phải có tên, số đo và đơn vị, không tràn ngang. Khôi phục đủ ba bản tin, kiểm tra danh sách tệp thay đổi trước khi gửi bài. Dừng máy chủ thử bằng Ctrl+C.
+
+## Gửi pull request
+
+1. Cập nhật `develop` và tạo nhánh riêng theo bảng trên. Nếu chưa có quyền ghi, [fork repo](https://github.com/koko-nut123/Smart-Greenhouse-IoT/fork) và bỏ chọn **Copy the main branch only** để lấy cả `develop`. Tạo nhánh trên fork, sau đó mở [PR giữa hai repo](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork) với **base** là `koko-nut123/Smart-Greenhouse-IoT:develop` và **compare** là nhánh vừa đẩy lên fork.
+2. Chọn đúng tệp trong GitHub Desktop, commit rồi chọn **Publish branch** hoặc **Push origin**. Giữ các tệp tạm ở máy cá nhân.
+3. Tạo PR về `koko-nut123/Smart-Greenhouse-IoT:develop`. Kiểm tra **Files changed**, điền [mẫu PR](../.github/pull_request_template.md), ghi mã WBS, số issue và kết quả kiểm tra.
+4. Chuyển thẻ sang **Review** trên [Kanban](https://github.com/users/koko-nut123/projects/1/views/1) hoặc nhờ Scrum Master hỗ trợ. Cần một thành viên khác phê duyệt và CI đạt nếu có. Sau khi gộp vào `develop`, nhóm trưởng và QA kiểm tra bản ghép rồi mới đóng issue.
+
+Sơ đồ MQTT và bộ 8 ca kiểm thử chi tiết được dời sang đợt sau. Các yêu cầu trong kế hoạch dự án vẫn giữ nguyên.
